@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Management | Event Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">📅 EventPro</div>
+      <nav>
+        <ul>
+          <li><a href="client-portal.html">Dashboard</a></li>
+          <li><a href="admin-dashboard.html">Admin</a></li>
+          <li><a href="vendor-registration.html">Vendors</a></li>
+          <li><a href="guest-management.html">Guests</a></li>
+        </ul>
+      </nav>
+      <div class="user-info">
+        <span class="user-badge">👤 Event Manager</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h1 class="page-title">👥 Guest RSVP & Check-in Management</h1>
+    <p class="subtitle">Manage guest registrations, RSVP status, check-in, and feedback collection</p>
+
+    <!-- Guest Registration Section -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">➕ Add New Guest</h2>
+      <form>
+        <div class="form-section">
+          <h3 class="form-section-title">Guest Information</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="select-event">Select Event *</label>
+              <select id="select-event" required>
+                <option value="">Choose an event...</option>
+                <option value="product-launch">Product Launch Event (Dec 20)</option>
+                <option value="board-meeting">Annual Board Meeting (Dec 15)</option>
+                <option value="company-gala">Company Anniversary Gala (Dec 28)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="first-name">First Name *</label>
+              <input type="text" id="first-name" name="first-name" placeholder="First name" required>
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last Name *</label>
+              <input type="text" id="last-name" name="last-name" placeholder="Last name" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email-guest">Email Address *</label>
+              <input type="email" id="email-guest" name="email-guest" placeholder="guest@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone-guest">Phone Number *</label>
+              <input type="tel" id="phone-guest" name="phone-guest" placeholder="+63 9XX XXX XXXX" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guest-category">Guest Category *</label>
+              <select id="guest-category" required>
+                <option value="">Select category...</option>
+                <option value="vip">VIP Guest</option>
+                <option value="regular">Regular Guest</option>
+                <option value="media">Media/Press</option>
+                <option value="vendor">Vendor Representative</option>
+                <option value="staff">Staff Member</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="organization">Organization/Company</label>
+              <input type="text" id="organization" name="organization" placeholder="Company or organization name">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="dietary-restrictions">Dietary Restrictions/Special Requirements</label>
+            <input type="text" id="dietary-restrictions" name="dietary-restrictions" placeholder="e.g., Vegetarian, Gluten-free, Wheelchair accessible">
+          </div>
+
+          <div class="form-group">
+            <label for="guest-notes">Notes</label>
+            <textarea id="guest-notes" name="guest-notes" placeholder="Additional information about the guest..."></textarea>
+          </div>
+        </div>
+
+        <div class="btn-group right">
+          <button type="reset" class="btn btn-secondary">Clear</button>
+          <button type="submit" class="btn btn-primary">Register Guest</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- RSVP Status Tracker -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">📊 RSVP Status Tracker</h2>
+
+      <div class="grid grid-4">
+        <div class="card text-center">
+          <div style="font-size: 2.5rem; color: #667eea; margin-bottom: 0.5rem;">450</div>
+          <div style="font-weight: 600; color: #333;">Total Invited</div>
+          <div style="color: #999; font-size: 0.9rem;">Product Launch Event</div>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 2.5rem; color: #4caf50; margin-bottom: 0.5rem;">380</div>
+          <div style="font-weight: 600; color: #333;">Confirmed</div>
+          <div style="color: #999; font-size: 0.9rem;">84% response rate</div>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 2.5rem; color: #ff9800; margin-bottom: 0.5rem;">45</div>
+          <div style="font-weight: 600; color: #333;">Pending</div>
+          <div style="color: #999; font-size: 0.9rem;">Awaiting response</div>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 2.5rem; color: #f44336; margin-bottom: 0.5rem;">25</div>
+          <div style="font-weight: 600; color: #333;">Declined</div>
+          <div style="color: #999; font-size: 0.9rem;">Not attending</div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.2rem; margin: 2rem 0 1rem; color: #333;">Guest List with RSVP Status</h3>
+
+      <div class="search-filter-section">
+        <div class="search-bar">
+          <input type="text" placeholder="Search guests..." id="search-guests">
+          <button class="btn btn-info btn-sm">🔍 Search</button>
+        </div>
+        <div class="filter-group">
+          <select id="filter-rsvp-status">
+            <option value="">All RSVP Status</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="pending">Pending</option>
+            <option value="declined">Declined</option>
+            <option value="not-responded">Not Responded</option>
+          </select>
+          <select id="filter-guest-category">
+            <option value="">All Categories</option>
+            <option value="vip">VIP</option>
+            <option value="regular">Regular</option>
+            <option value="media">Media</option>
+            <option value="vendor">Vendor</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Guest Name</th>
+              <th>Category</th>
+              <th>Organization</th>
+              <th>Contact Info</th>
+              <th>RSVP Status</th>
+              <th>Special Requirements</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Maria Santos</strong></td>
+              <td><span class="badge badge-vip">VIP</span></td>
+              <td>TechStart Inc. - CEO</td>
+              <td>maria@techstart.com / 0917-111-2222</td>
+              <td><span class="badge badge-confirmed">Confirmed</span></td>
+              <td>Vegetarian</td>
+              <td>
+                <button class="btn btn-info btn-sm">Details</button>
+                <button class="btn btn-warning btn-sm">Update</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Juan dela Cruz</strong></td>
+              <td><span class="badge badge-regular">Regular</span></td>
+              <td>ABC Corporation</td>
+              <td>juan@abc.com / 0918-333-4444</td>
+              <td><span class="badge badge-confirmed">Confirmed</span></td>
+              <td>None</td>
+              <td>
+                <button class="btn btn-info btn-sm">Details</button>
+                <button class="btn btn-warning btn-sm">Update</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Patricia Reyes</strong></td>
+              <td><span class="badge badge-media">Media</span></td>
+              <td>Business Today Magazine</td>
+              <td>patricia@businesstoday.com / 0919-555-6666</td>
+              <td><span class="badge badge-confirmed">Confirmed</span></td>
+              <td>Gluten-free, Wheelchair accessible</td>
+              <td>
+                <button class="btn btn-info btn-sm">Details</button>
+                <button class="btn btn-warning btn-sm">Update</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Robert Gonzales</strong></td>
+              <td><span class="badge badge-regular">Regular</span></td>
+              <td>XYZ Solutions</td>
+              <td>robert@xyzsolutions.com / 0920-777-8888</td>
+              <td><span class="badge" style="background: #fff3cd; color: #856404; border: 1px solid #ffc107;">Pending</span></td>
+              <td>None</td>
+              <td>
+                <button class="btn btn-info btn-sm">Details</button>
+                <button class="btn btn-warning btn-sm">Send Reminder</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Angela Flores</strong></td>
+              <td><span class="badge badge-regular">Regular</span></td>
+              <td>Global Partners Ltd.</td>
+              <td>angela@globalpartners.com / 0921-999-0000</td>
+              <td><span class="badge badge-rejected">Declined</span></td>
+              <td>None</td>
+              <td>
+                <button class="btn btn-info btn-sm">Details</button>
+                <button class="btn btn-warning btn-sm">Update</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Event Day Check-in -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">✅ Event Day Check-in</h2>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Quick Check-in</div>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label for="checkin-event">Select Event *</label>
+              <select id="checkin-event">
+                <option value="">Choose event...</option>
+                <option value="product-launch">Product Launch Event (Dec 20, 2025)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="guest-search">Search Guest by Name or ID *</label>
+              <input type="text" id="guest-search" placeholder="Enter guest name or ID number...">
+            </div>
+
+            <div class="form-group">
+              <label for="checkin-time">Check-in Time</label>
+              <input type="time" id="checkin-time" value="14:30">
+            </div>
+
+            <div class="btn-group">
+              <button class="btn btn-success btn-block">✓ Check In Guest</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Check-in Statistics</div>
+          </div>
+          <div class="card-body">
+            <div style="margin-bottom: 1rem; padding: 1rem; background: #f5f5f5; border-radius: 5px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Event:</span>
+                <strong>Product Launch Event</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Event Date:</span>
+                <strong>Dec 20, 2025</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Expected Guests:</span>
+                <strong>450</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Checked In:</span>
+                <strong style="color: #4caf50; font-size: 1.2rem;">382</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Not Arrived:</span>
+                <strong style="color: #f44336;">68</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Check-in Rate:</span>
+                <strong style="color: #667eea;">84.9%</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.2rem; margin: 2rem 0 1rem; color: #333;">Check-in List</h3>
+
+      <div class="search-filter-section">
+        <div class="search-bar">
+          <input type="text" placeholder="Search check-in list..." id="search-checkin">
+          <button class="btn btn-info btn-sm">🔍 Search</button>
+        </div>
+        <div class="filter-group">
+          <select id="filter-checkin-status">
+            <option value="">All Status</option>
+            <option value="checked-in">Checked In</option>
+            <option value="not-arrived">Not Arrived</option>
+          </select>
+          <select id="filter-checkin-category">
+            <option value="">All Categories</option>
+            <option value="vip">VIP</option>
+            <option value="regular">Regular</option>
+            <option value="media">Media</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Guest ID</th>
+              <th>Guest Name</th>
+              <th>Category</th>
+              <th>RSVP Status</th>
+              <th>Check-in Status</th>
+              <th>Check-in Time</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>G-2025-001</td>
+              <td><strong>Maria Santos</strong></td>
+              <td><span class="badge badge-vip">VIP</span></td>
+              <td><span class="badge badge-confirmed">Confirmed</span></td>
+              <td><span class="badge badge-checkedin">Checked In</span></td>
+              <td>1:45 PM</td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+              </td>
+            </tr>
+            <tr>
+              <td>G-2025-002</td>
+              <td><strong>Juan dela Cruz</strong></td>
+              <td><span class="badge badge-regular">Regular</span></td>
+              <td><span class="badge badge-confirmed">Confirmed</span></td>
+              <td><span class="badge badge-checkedin">Checked In</span></td>
+              <td>1:50 PM</td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+              </td>
+            </tr>
+            <tr>
+              <td>G-2025-003</td>
+              <td><strong>Patricia Reyes</strong></td>
+              <td><span class="badge badge-media">Media</span></td>
+              <td><span class="badge badge-confirmed">Confirmed</span></td>
+              <td><span class="badge badge-checkedin">Checked In</span></td>
+              <td>2:00 PM</td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+              </td>
+            </tr>
+            <tr>
+              <td>G-2025-004</td>
+              <td><strong>Robert Gonzales</strong></td>
+              <td><span class="badge badge-regular">Regular</span></td>
+              <td><span class="badge" style="background: #fff3cd; color: #856404; border: 1px solid #ffc107;">Pending</span></td>
+              <td><span class="badge badge-notarrived">Not Arrived</span></td>
+              <td>—</td>
+              <td>
+                <button class="btn btn-warning btn-sm">Check In Now</button>
+              </td>
+            </tr>
+            <tr>
+              <td>G-2025-005</td>
+              <td><strong>Angela Flores</strong></td>
+              <td><span class="badge badge-regular">Regular</span></td>
+              <td><span class="badge badge-rejected">Declined</span></td>
+              <td><span class="badge badge-notarrived">Not Arrived</span></td>
+              <td>—</td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Feedback Collection -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">💬 Guest Feedback Collection</h2>
+
+      <div class="search-filter-section">
+        <div class="filter-group">
+          <select id="filter-feedback-event">
+            <option value="">Select Event</option>
+            <option value="company-gala">Company Anniversary Gala (Nov 28, 2025)</option>
+            <option value="sales-conference">Quarterly Sales Conference (Nov 10, 2025)</option>
+          </select>
+          <select id="filter-feedback-status">
+            <option value="">All Status</option>
+            <option value="submitted">Feedback Submitted</option>
+            <option value="pending">Pending Feedback</option>
+          </select>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.2rem; margin: 2rem 0 1rem; color: #333;">Post-Event Feedback Form</h3>
+
+      <form style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); margin-bottom: 2rem;">
+        <div class="form-section">
+          <div class="form-group">
+            <label for="feedback-guest-name">Guest Name (Auto-filled)</label>
+            <input type="text" id="feedback-guest-name" value="Maria Santos" readonly style="background: #f5f5f5;">
+          </div>
+
+          <div class="form-group">
+            <label for="feedback-event-name">Event Name (Auto-filled)</label>
+            <input type="text" id="feedback-event-name" value="Company Anniversary Gala" readonly style="background: #f5f5f5;">
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3 class="form-section-title">Event Experience Rating</h3>
+
+          <div class="form-group">
+            <label>Overall Event Experience *</label>
+            <div style="margin-top: 1rem;">
+              <div style="display: flex; gap: 1rem; font-size: 2rem;">
+                <span style="cursor: pointer; opacity: 0.5; transition: opacity 0.3s;">⭐</span>
+                <span style="cursor: pointer; opacity: 0.5; transition: opacity 0.3s;">⭐</span>
+                <span style="cursor: pointer; opacity: 1; transition: opacity 0.3s;">⭐</span>
+                <span style="cursor: pointer; opacity: 0.3; transition: opacity 0.3s;">⭐</span>
+                <span style="cursor: pointer; opacity: 0.3; transition: opacity 0.3s;">⭐</span>
+              </div>
+              <p style="color: #999; font-size: 0.9rem; margin-top: 0.5rem;">3 out of 5 stars</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Venue Quality *</label>
+            <select required>
+              <option value="">Select rating...</option>
+              <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+              <option value="4">⭐⭐⭐⭐ Very Good</option>
+              <option value="3">⭐⭐⭐ Good</option>
+              <option value="2">⭐⭐ Fair</option>
+              <option value="1">⭐ Poor</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Catering & Refreshments *</label>
+            <select required>
+              <option value="">Select rating...</option>
+              <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+              <option value="4">⭐⭐⭐⭐ Very Good</option>
+              <option value="3">⭐⭐⭐ Good</option>
+              <option value="2">⭐⭐ Fair</option>
+              <option value="1">⭐ Poor</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Event Organization & Management *</label>
+            <select required>
+              <option value="">Select rating...</option>
+              <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+              <option value="4">⭐⭐⭐⭐ Very Good</option>
+              <option value="3">⭐⭐⭐ Good</option>
+              <option value="2">⭐⭐ Fair</option>
+              <option value="1">⭐ Poor</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Staff Professionalism *</label>
+            <select required>
+              <option value="">Select rating...</option>
+              <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+              <option value="4">⭐⭐⭐⭐ Very Good</option>
+              <option value="3">⭐⭐⭐ Good</option>
+              <option value="2">⭐⭐ Fair</option>
+              <option value="1">⭐ Poor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3 class="form-section-title">Comments & Suggestions</h3>
+
+          <div class="form-group">
+            <label for="feedback-positive">What did you like most about the event?</label>
+            <textarea id="feedback-positive" placeholder="Share your positive feedback..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="feedback-improvement">Areas for improvement or additional comments</label>
+            <textarea id="feedback-improvement" placeholder="Share suggestions for improvement..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="feedback-recommendations">Would you recommend this event to others?</label>
+            <select id="feedback-recommendations">
+              <option value="">Select...</option>
+              <option value="yes">Yes, definitely!</option>
+              <option value="maybe">Maybe, with some improvements</option>
+              <option value="no">No, not likely</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-group right">
+          <button type="reset" class="btn btn-secondary">Clear</button>
+          <button type="submit" class="btn btn-primary">Submit Feedback</button>
+        </div>
+      </form>
+
+      <h3 style="font-size: 1.2rem; margin: 2rem 0 1rem; color: #333;">Feedback Submissions</h3>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Guest Name</th>
+              <th>Event</th>
+              <th>Overall Rating</th>
+              <th>Submission Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Maria Santos</strong></td>
+              <td>Company Anniversary Gala</td>
+              <td>
+                <span style="color: #ff9800; font-size: 1.1rem;">⭐⭐⭐⭐⭐</span> 5/5
+              </td>
+              <td>Nov 29, 2025</td>
+              <td><span class="badge badge-approved">Submitted</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View Details</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Juan dela Cruz</strong></td>
+              <td>Quarterly Sales Conference</td>
+              <td>
+                <span style="color: #ff9800; font-size: 1.1rem;">⭐⭐⭐⭐</span> 4/5
+              </td>
+              <td>Nov 12, 2025</td>
+              <td><span class="badge badge-approved">Submitted</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View Details</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Patricia Reyes</strong></td>
+              <td>Company Anniversary Gala</td>
+              <td>
+                <span style="color: #ff9800; font-size: 1.1rem;">⭐⭐⭐⭐⭐</span> 5/5
+              </td>
+              <td>Nov 30, 2025</td>
+              <td><span class="badge badge-approved">Submitted</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View Details</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Robert Gonzales</strong></td>
+              <td>Quarterly Sales Conference</td>
+              <td>—</td>
+              <td>—</td>
+              <td><span class="badge badge-pending">Pending</span></td>
+              <td>
+                <button class="btn btn-success btn-sm">Send Reminder</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer style="background: #f0f0f0; padding: 2rem; text-align: center; color: #666; margin-top: 3rem;">
+    <p>&copy; 2025 EventPro - Comprehensive Event Management System. All rights reserved.</p>
+  </footer>
+</body>
+</html>

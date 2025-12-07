@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventPro - Event Management System</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 4rem 20px;
+      text-align: center;
+      margin-bottom: 3rem;
+      border-radius: 10px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-buttons .btn {
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      background: white;
+      color: #667eea;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .hero-buttons .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+      border-left: 4px solid #667eea;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+
+    .feature-card p {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .modules-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      margin-bottom: 3rem;
+    }
+
+    .module-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .module-item {
+      padding: 1.5rem;
+      background: #f9f9f9;
+      border-radius: 8px;
+      border: 2px solid #f0f0f0;
+      transition: all 0.3s;
+    }
+
+    .module-item:hover {
+      border-color: #667eea;
+      background: #f5f5ff;
+    }
+
+    .module-item h4 {
+      color: #667eea;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .module-item p {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .module-item .btn-small {
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #667eea;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: #666;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">📅 EventPro</div>
+      <nav>
+        <ul>
+          <li><a href="client-portal.html">Client Portal</a></li>
+          <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+          <li><a href="vendor-registration.html">Vendors</a></li>
+          <li><a href="guest-management.html">Guest Management</a></li>
+        </ul>
+      </nav>
+      <div class="user-info">
+        <span class="user-badge">👤 Demo Account</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+      <h1>Welcome to EventPro</h1>
+      <p>Comprehensive Event Management Web Application</p>
+      <p style="font-size: 1rem; opacity: 0.9;">Manage every aspect of your events from booking to completion</p>
+      <div class="hero-buttons">
+        <a href="client-portal.html" class="btn">📋 Client Portal</a>
+        <a href="admin-dashboard.html" class="btn">🛠️ Admin Dashboard</a>
+        <a href="guest-management.html" class="btn">👥 Guest Management</a>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <section>
+      <h2 style="font-size: 2rem; margin-bottom: 2rem; color: #333; text-align: center;">Key Features</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h3>Event Booking Calendar</h3>
+          <p>Submit event requests, track approvals, and manage confirmed events with real-time status updates and calendar visualization.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <h3>Vendor Coordination</h3>
+          <p>Register vendors, manage quotations, approve services, and track procurement with integrated purchase order management.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <h3>Guest Management</h3>
+          <p>Invite guests, track RSVP status, perform digital check-in, and collect feedback with professional survey tools.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <h3>Payment & Invoicing</h3>
+          <p>Automatic invoice generation, payment tracking, and status management for seamless financial operations.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Analytics & Reporting</h3>
+          <p>Dashboard statistics, RSVP tracking, attendance metrics, and comprehensive feedback analysis.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Responsive Design</h3>
+          <p>Fully responsive interface that works seamlessly on desktop, tablet, and mobile devices.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modules Overview -->
+    <section>
+      <div class="modules-section">
+        <h2 style="font-size: 2rem; margin-bottom: 1rem; color: #333;">Application Modules</h2>
+        <p style="color: #666; margin-bottom: 1.5rem;">Explore each module to see the complete event management workflow:</p>
+
+        <div class="module-list">
+          <div class="module-item">
+            <h4>📋 Client Portal</h4>
+            <p>Submit new event requests, track event status, view confirmations, and manage your bookings.</p>
+            <a href="client-portal.html" class="btn btn-primary btn-small">Open Module</a>
+          </div>
+
+          <div class="module-item">
+            <h4>🛠️ Admin Dashboard</h4>
+            <p>Review pending requests, approve/deny events, assign staff, manage calendar, and generate invoices.</p>
+            <a href="admin-dashboard.html" class="btn btn-primary btn-small">Open Module</a>
+          </div>
+
+          <div class="module-item">
+            <h4>🤝 Vendor Coordination</h4>
+            <p>Register vendors, evaluate quotations, create purchase orders, and track vendor compliance.</p>
+            <a href="vendor-registration.html" class="btn btn-primary btn-small">Open Module</a>
+          </div>
+
+          <div class="module-item">
+            <h4>👥 Guest Management</h4>
+            <p>Add guests, track RSVP, check in attendees on event day, and collect post-event feedback.</p>
+            <a href="guest-management.html" class="btn btn-primary btn-small">Open Module</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section>
+      <h2 style="font-size: 2rem; margin-bottom: 2rem; color: #333; text-align: center;">System Overview</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">24</div>
+          <div class="stat-label">Confirmed Events</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">8</div>
+          <div class="stat-label">Pending Requests</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">15</div>
+          <div class="stat-label">Registered Vendors</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2.5K+</div>
+          <div class="stat-label">Expected Guests</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section>
+      <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);">
+        <h2 style="font-size: 1.8rem; margin-bottom: 1.5rem; color: #333;">How It Works</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+          <div style="text-align: center;">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">1</div>
+            <h3 style="color: #333; margin-bottom: 0.5rem;">Client Submits Request</h3>
+            <p style="color: #666; font-size: 0.95rem;">Clients fill out event request forms with event details, venue preferences, and guest count.</p>
+          </div>
+
+          <div style="text-align: center;">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">2</div>
+            <h3 style="color: #333; margin-bottom: 0.5rem;">Admin Review & Approval</h3>
+            <p style="color: #666; font-size: 0.95rem;">Admin reviews requests, checks availability, assigns staff, and approves or denies requests.</p>
+          </div>
+
+          <div style="text-align: center;">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">3</div>
+            <h3 style="color: #333; margin-bottom: 0.5rem;">Vendor & Guest Management</h3>
+            <p style="color: #666; font-size: 0.95rem;">System coordinates with vendors, sends quotations, and begins guest registration and RSVP tracking.</p>
+          </div>
+
+          <div style="text-align: center;">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">4</div>
+            <h3 style="color: #333; margin-bottom: 0.5rem;">Invoice Generation</h3>
+            <p style="color: #666; font-size: 0.95rem;">System generates invoices automatically based on approved services and rates.</p>
+          </div>
+
+          <div style="text-align: center;">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">5</div>
+            <h3 style="color: #333; margin-bottom: 0.5rem;">Event Day Operations</h3>
+            <p style="color: #666; font-size: 0.95rem;">Perform guest check-in, track attendance, and ensure smooth event execution.</p>
+          </div>
+
+          <div style="text-align: center;">
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem; font-weight: bold;">6</div>
+            <h3 style="color: #333; margin-bottom: 0.5rem;">Feedback & Analytics</h3>
+            <p style="color: #666; font-size: 0.95rem;">Collect guest feedback, generate reports, and analyze event success metrics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section>
+      <div style="background: #f9f9f9; padding: 2rem; border-radius: 10px; margin-bottom: 3rem;">
+        <h2 style="font-size: 1.8rem; margin-bottom: 1.5rem; color: #333;">Technology Stack</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+          <div>
+            <h4 style="color: #667eea; margin-bottom: 0.5rem;">Frontend</h4>
+            <ul style="color: #666; font-size: 0.95rem; line-height: 1.8;">
+              <li>✓ HTML5 (Semantic Markup)</li>
+              <li>✓ CSS3 (Responsive Design)</li>
+              <li>✓ CSS Grid & Flexbox</li>
+              <li>✓ Media Queries</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 style="color: #667eea; margin-bottom: 0.5rem;">Design Features</h4>
+            <ul style="color: #666; font-size: 0.95rem; line-height: 1.8;">
+              <li>✓ Mobile Responsive</li>
+              <li>✓ Accessibility (WCAG)</li>
+              <li>✓ Color-Coded Badges</li>
+              <li>✓ Interactive Forms</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 style="color: #667eea; margin-bottom: 0.5rem;">Components</h4>
+            <ul style="color: #666; font-size: 0.95rem; line-height: 1.8;">
+              <li>✓ Data Tables</li>
+              <li>✓ Modal Dialogs</li>
+              <li>✓ Calendar View</li>
+              <li>✓ Status Badges</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Getting Started -->
+    <section>
+      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 10px; text-align: center;">
+        <h2 style="font-size: 1.8rem; margin-bottom: 1rem; color: white;">Ready to Explore?</h2>
+        <p style="margin-bottom: 2rem; opacity: 0.95;">Choose a module to start exploring the EventPro system:</p>
+
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="client-portal.html" class="btn" style="background: white; color: #667eea;">📋 Client Portal</a>
+          <a href="admin-dashboard.html" class="btn" style="background: white; color: #667eea;">🛠️ Admin Dashboard</a>
+          <a href="vendor-registration.html" class="btn" style="background: white; color: #667eea;">🤝 Vendor Management</a>
+          <a href="guest-management.html" class="btn" style="background: white; color: #667eea;">👥 Guest Management</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer style="background: #f0f0f0; padding: 2rem; text-align: center; color: #666; margin-top: 3rem;">
+    <p style="margin-bottom: 1rem;">&copy; 2025 EventPro - Comprehensive Event Management System. All rights reserved.</p>
+    <p style="font-size: 0.9rem; color: #999;">UI Prototype v1.0 | HTML5 & CSS3 | Responsive Design</p>
+  </footer>
+</body>
+</html>

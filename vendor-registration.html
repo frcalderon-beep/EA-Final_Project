@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendor Management | Event Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">📅 EventPro</div>
+      <nav>
+        <ul>
+          <li><a href="client-portal.html">Dashboard</a></li>
+          <li><a href="admin-dashboard.html">Admin</a></li>
+          <li><a href="vendor-registration.html">Vendors</a></li>
+          <li><a href="guest-management.html">Guests</a></li>
+        </ul>
+      </nav>
+      <div class="user-info">
+        <span class="user-badge">👤 Vendor Account</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h1 class="page-title">🤝 Vendor Coordination Platform</h1>
+    <p class="subtitle">Register vendors and manage vendor quotations and deliverables</p>
+
+    <!-- Vendor Registration Section -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">📝 Vendor Registration</h2>
+      <form>
+        <div class="form-section">
+          <h3 class="form-section-title">Company Information</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="company-name">Company Name *</label>
+              <input type="text" id="company-name" name="company-name" placeholder="Enter company name" required>
+            </div>
+            <div class="form-group">
+              <label for="company-type">Vendor Type *</label>
+              <select id="company-type" name="company-type" required>
+                <option value="">Select vendor type...</option>
+                <option value="catering">Catering Service</option>
+                <option value="photography">Photography & Videography</option>
+                <option value="decoration">Decoration & Floral</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="transport">Transportation</option>
+                <option value="security">Security Service</option>
+                <option value="equipment">Audio/Visual Equipment</option>
+                <option value="other">Other Services</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-number">Registration Number/License *</label>
+              <input type="text" id="reg-number" name="reg-number" placeholder="Government registration number" required>
+            </div>
+            <div class="form-group">
+              <label for="tax-id">Tax ID/BIR Number</label>
+              <input type="text" id="tax-id" name="tax-id" placeholder="Tax identification number">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3 class="form-section-title">Contact Information</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-person">Contact Person Name *</label>
+              <input type="text" id="contact-person" name="contact-person" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+              <label for="position">Position/Title *</label>
+              <input type="text" id="position" name="position" placeholder="Job title" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="vendor@company.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="+63 9XX XXX XXXX" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Business Address *</label>
+            <textarea id="address" name="address" placeholder="Full business address" required></textarea>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3 class="form-section-title">Service Details</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="service-description">Service Description *</label>
+              <textarea id="service-description" name="service-description" placeholder="Describe the services you provide..." required></textarea>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="years-experience">Years of Experience *</label>
+              <input type="number" id="years-experience" name="years-experience" min="0" placeholder="5" required>
+            </div>
+            <div class="form-group">
+              <label for="base-rate">Base Service Rate (₱) *</label>
+              <input type="number" id="base-rate" name="base-rate" step="0.01" placeholder="10000.00" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="certifications">Certifications/Accreditations</label>
+            <input type="text" id="certifications" name="certifications" placeholder="List relevant certifications">
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3 class="form-section-title">Compliance Documents</h3>
+
+          <div class="form-group">
+            <label for="business-permit">Business Permit/License File</label>
+            <input type="file" id="business-permit" name="business-permit" accept=".pdf,.jpg,.png">
+            <p style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Accepted formats: PDF, JPG, PNG (Max 5MB)</p>
+          </div>
+
+          <div class="form-group">
+            <label for="insurance-cert">Insurance Certificate</label>
+            <input type="file" id="insurance-cert" name="insurance-cert" accept=".pdf,.jpg,.png">
+            <p style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Accepted formats: PDF, JPG, PNG (Max 5MB)</p>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="terms-agree" name="terms-agree" required>
+              <span style="font-weight: normal; margin-left: 0.5rem;">I agree to the terms and conditions and understand that my registration will be verified</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="btn-group right">
+          <button type="reset" class="btn btn-secondary">Clear Form</button>
+          <button type="submit" class="btn btn-primary">Register as Vendor</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Registered Vendors -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">📋 Registered Vendors</h2>
+
+      <div class="search-filter-section">
+        <div class="search-bar">
+          <input type="text" placeholder="Search vendors..." id="search-vendors">
+          <button class="btn btn-info btn-sm">🔍 Search</button>
+        </div>
+        <div class="filter-group">
+          <select id="filter-vendor-type">
+            <option value="">All Vendor Types</option>
+            <option value="catering">Catering Service</option>
+            <option value="photography">Photography & Videography</option>
+            <option value="decoration">Decoration & Floral</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="transport">Transportation</option>
+          </select>
+          <select id="filter-compliance-status">
+            <option value="">All Status</option>
+            <option value="approved">Approved</option>
+            <option value="pending">Pending Review</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Vendor Name</th>
+              <th>Type</th>
+              <th>Contact Person</th>
+              <th>Contact Info</th>
+              <th>Experience</th>
+              <th>Compliance Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gourmet Catering Plus</strong></td>
+              <td>Catering Service</td>
+              <td>Maria Santos</td>
+              <td>maria@gourmet.com / 0917-123-4567</td>
+              <td>8 years</td>
+              <td><span class="badge badge-approved">Approved</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-success btn-sm">Quote</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Lens & Light Photography</strong></td>
+              <td>Photography & Videography</td>
+              <td>John Reyes</td>
+              <td>john@lenslight.com / 0918-456-7890</td>
+              <td>12 years</td>
+              <td><span class="badge badge-approved">Approved</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-success btn-sm">Quote</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Floral Dreams Studio</strong></td>
+              <td>Decoration & Floral</td>
+              <td>Angela Cruz</td>
+              <td>angela@floraldrems.com / 0919-789-0123</td>
+              <td>6 years</td>
+              <td><span class="badge badge-pending">Pending Review</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-success btn-sm">Approve</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Elite Entertainment Co.</strong></td>
+              <td>Entertainment</td>
+              <td>Ramon Gutierrez</td>
+              <td>ramon@eliteent.com / 0920-234-5678</td>
+              <td>10 years</td>
+              <td><span class="badge badge-approved">Approved</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-success btn-sm">Quote</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Professional Transport Services</strong></td>
+              <td>Transportation</td>
+              <td>Carlos Delgado</td>
+              <td>carlos@protransport.com / 0921-567-8901</td>
+              <td>5 years</td>
+              <td><span class="badge badge-pending">Pending Review</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-success btn-sm">Approve</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Quotation Submissions -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">💼 Quotation Submissions & Evaluation</h2>
+
+      <div class="search-filter-section">
+        <div class="filter-group">
+          <select id="filter-event">
+            <option value="">All Events</option>
+            <option value="product-launch">Product Launch Event</option>
+            <option value="board-meeting">Annual Board Meeting</option>
+            <option value="wedding">Wedding Reception</option>
+            <option value="conference">Quarterly Conference</option>
+          </select>
+          <select id="filter-quote-status">
+            <option value="">All Status</option>
+            <option value="submitted">Submitted</option>
+            <option value="reviewed">Reviewed</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Quote ID</th>
+              <th>Event</th>
+              <th>Vendor</th>
+              <th>Service</th>
+              <th>Quotation Amount</th>
+              <th>Submission Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>QUOT-2025-0052</strong></td>
+              <td>Product Launch Event</td>
+              <td>Gourmet Catering Plus</td>
+              <td>Catering Service (450 pax)</td>
+              <td>₱180,000.00</td>
+              <td>Dec 01, 2025</td>
+              <td><span class="badge badge-approved">Approved</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-success btn-sm">PO</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>QUOT-2025-0051</strong></td>
+              <td>Product Launch Event</td>
+              <td>Lens & Light Photography</td>
+              <td>Photography & Videography (8 hours)</td>
+              <td>₱45,000.00</td>
+              <td>Dec 02, 2025</td>
+              <td><span class="badge badge-approved">Approved</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-success btn-sm">PO</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>QUOT-2025-0050</strong></td>
+              <td>Product Launch Event</td>
+              <td>Floral Dreams Studio</td>
+              <td>Decoration & Arrangement</td>
+              <td>₱35,000.00</td>
+              <td>Dec 03, 2025</td>
+              <td><span class="badge badge-pending">Submitted</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-success btn-sm">Approve</button>
+                <button class="btn btn-danger btn-sm">Reject</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>QUOT-2025-0049</strong></td>
+              <td>Annual Board Meeting</td>
+              <td>Elite Entertainment Co.</td>
+              <td>Entertainment Service (2 hours)</td>
+              <td>₱25,000.00</td>
+              <td>Nov 28, 2025</td>
+              <td><span class="badge badge-pending">Submitted</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-success btn-sm">Approve</button>
+                <button class="btn btn-danger btn-sm">Reject</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Procurement Management -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">🛒 Procurement Management</h2>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Create Purchase Order</div>
+          </div>
+          <div class="card-body">
+            <form>
+              <div class="form-group">
+                <label for="po-vendor">Select Vendor *</label>
+                <select id="po-vendor" required>
+                  <option value="">Choose vendor...</option>
+                  <option value="gourmet">Gourmet Catering Plus</option>
+                  <option value="lens">Lens & Light Photography</option>
+                  <option value="floral">Floral Dreams Studio</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="po-event">Event *</label>
+                <select id="po-event" required>
+                  <option value="">Choose event...</option>
+                  <option value="product-launch">Product Launch Event</option>
+                  <option value="board-meeting">Annual Board Meeting</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="po-amount">Amount *</label>
+                <input type="number" id="po-amount" step="0.01" placeholder="0.00" required>
+              </div>
+
+              <div class="form-group">
+                <label for="delivery-date">Required Delivery Date *</label>
+                <input type="date" id="delivery-date" required>
+              </div>
+
+              <div class="btn-group">
+                <button type="submit" class="btn btn-primary btn-block">Create PO</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Purchase Order Statistics</div>
+          </div>
+          <div class="card-body">
+            <div style="margin-bottom: 1rem; padding: 1rem; background: #f5f5f5; border-radius: 5px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Total POs Created:</span>
+                <strong style="color: #667eea;">24</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Pending Delivery:</span>
+                <strong style="color: #ff9800;">5</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span>Delivered:</span>
+                <strong style="color: #4caf50;">18</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Total Value:</span>
+                <strong style="color: #667eea;">₱1,250,000</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.2rem; margin: 2rem 0 1rem; color: #333;">Purchase Orders</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>PO Number</th>
+              <th>Vendor</th>
+              <th>Event</th>
+              <th>Amount</th>
+              <th>Order Date</th>
+              <th>Delivery Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>PO-2025-0087</strong></td>
+              <td>Gourmet Catering Plus</td>
+              <td>Product Launch Event</td>
+              <td>₱180,000.00</td>
+              <td>Dec 05, 2025</td>
+              <td>Dec 19, 2025</td>
+              <td><span class="badge badge-processing">In Transit</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">Track</button>
+                <button class="btn btn-warning btn-sm">Edit</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>PO-2025-0086</strong></td>
+              <td>Lens & Light Photography</td>
+              <td>Product Launch Event</td>
+              <td>₱45,000.00</td>
+              <td>Dec 06, 2025</td>
+              <td>Dec 19, 2025</td>
+              <td><span class="badge badge-processing">In Transit</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">Track</button>
+                <button class="btn btn-warning btn-sm">Edit</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>PO-2025-0085</strong></td>
+              <td>Floral Dreams Studio</td>
+              <td>Product Launch Event</td>
+              <td>₱35,000.00</td>
+              <td>Dec 07, 2025</td>
+              <td>Dec 19, 2025</td>
+              <td><span class="badge badge-draft">Pending Confirmation</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">Track</button>
+                <button class="btn btn-warning btn-sm">Edit</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer style="background: #f0f0f0; padding: 2rem; text-align: center; color: #666; margin-top: 3rem;">
+    <p>&copy; 2025 EventPro - Comprehensive Event Management System. All rights reserved.</p>
+  </footer>
+</body>
+</html>

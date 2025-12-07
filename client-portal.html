@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Portal - Event Booking | Event Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">📅 EventPro</div>
+      <nav>
+        <ul>
+          <li><a href="client-portal.html">Dashboard</a></li>
+          <li><a href="admin-dashboard.html">Admin</a></li>
+          <li><a href="vendor-registration.html">Vendors</a></li>
+          <li><a href="guest-management.html">Guests</a></li>
+        </ul>
+      </nav>
+      <div class="user-info">
+        <span class="user-badge">👤 Client Account</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h1 class="page-title">📋 Event Booking Portal</h1>
+    <p class="subtitle">Submit new event requests and manage your bookings</p>
+
+    <!-- Event Request Form -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">New Event Request</h2>
+      <form>
+        <!-- Event Details Section -->
+        <div class="form-section">
+          <h3 class="form-section-title">Event Information</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="event-name">Event Name *</label>
+              <input type="text" id="event-name" name="event-name" placeholder="Enter event name" required>
+            </div>
+            <div class="form-group">
+              <label for="event-type">Event Type *</label>
+              <select id="event-type" name="event-type" required>
+                <option value="">Select event type...</option>
+                <option value="corporate">Corporate Event</option>
+                <option value="wedding">Wedding</option>
+                <option value="conference">Conference</option>
+                <option value="seminar">Seminar</option>
+                <option value="birthday">Birthday Party</option>
+                <option value="exhibition">Exhibition</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="event-date">Event Date *</label>
+              <input type="date" id="event-date" name="event-date" required>
+            </div>
+            <div class="form-group">
+              <label for="event-time">Event Time *</label>
+              <input type="time" id="event-time" name="event-time" required>
+            </div>
+            <div class="form-group">
+              <label for="duration">Duration (hours) *</label>
+              <input type="number" id="duration" name="duration" min="1" max="24" placeholder="4" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="event-description">Event Description</label>
+            <textarea id="event-description" name="event-description" placeholder="Describe your event in detail..."></textarea>
+          </div>
+        </div>
+
+        <!-- Venue & Staffing Section -->
+        <div class="form-section">
+          <h3 class="form-section-title">Venue & Staffing</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="venue">Venue Selection *</label>
+              <select id="venue" name="venue" required>
+                <option value="">Select a venue...</option>
+                <option value="grand-ballroom">Grand Ballroom - Capacity 500</option>
+                <option value="conference-center">Conference Center - Capacity 300</option>
+                <option value="garden-terrace">Garden Terrace - Capacity 200</option>
+                <option value="banquet-hall">Banquet Hall - Capacity 150</option>
+                <option value="executive-suite">Executive Suite - Capacity 50</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="expected-guests">Expected Number of Guests *</label>
+              <input type="number" id="expected-guests" name="expected-guests" min="1" placeholder="50" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="staff-assignment">Assign Staff *</label>
+              <select id="staff-assignment" name="staff-assignment" required>
+                <option value="">Select staff member...</option>
+                <option value="john-smith">John Smith (Event Coordinator)</option>
+                <option value="maria-garcia">Maria Garcia (Event Manager)</option>
+                <option value="alex-johnson">Alex Johnson (Assistant)</option>
+                <option value="sarah-wilson">Sarah Wilson (Venue Manager)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="special-requirements">Special Requirements</label>
+              <select id="special-requirements" name="special-requirements">
+                <option value="">Select if applicable...</option>
+                <option value="catering">Catering Service</option>
+                <option value="photography">Professional Photography</option>
+                <option value="videography">Videography</option>
+                <option value="sound">Sound & Audio System</option>
+                <option value="decoration">Decoration Service</option>
+                <option value="parking">Parking Arrangement</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing Section -->
+        <div class="form-section">
+          <h3 class="form-section-title">Pricing</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="base-rate">Base Rate (Venue) *</label>
+              <input type="number" id="base-rate" name="base-rate" step="0.01" placeholder="5000.00" required>
+            </div>
+            <div class="form-group">
+              <label for="additional-services">Additional Services Cost</label>
+              <input type="number" id="additional-services" name="additional-services" step="0.01" placeholder="0.00">
+            </div>
+            <div class="form-group">
+              <label for="total-amount">Total Amount *</label>
+              <input type="number" id="total-amount" name="total-amount" step="0.01" placeholder="0.00" readonly>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" name="notes" placeholder="Any additional information or special requests..."></textarea>
+          </div>
+        </div>
+
+        <div class="btn-group right">
+          <button type="reset" class="btn btn-secondary">Clear Form</button>
+          <button type="submit" class="btn btn-primary">Submit Event Request</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Booked Events Section -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">Your Booked Events</h2>
+
+      <!-- Search & Filter -->
+      <div class="search-filter-section">
+        <div class="search-bar">
+          <input type="text" placeholder="Search events..." id="search-events">
+          <button class="btn btn-info btn-sm">🔍 Search</button>
+        </div>
+        <div class="filter-group">
+          <select id="filter-status">
+            <option value="">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="paid">Paid</option>
+            <option value="completed">Completed</option>
+          </select>
+          <select id="filter-date">
+            <option value="">All Dates</option>
+            <option value="upcoming">Upcoming Events</option>
+            <option value="this-month">This Month</option>
+            <option value="next-month">Next Month</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Events Table -->
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Event Name</th>
+              <th>Event Date</th>
+              <th>Venue</th>
+              <th>Assigned Staff</th>
+              <th>Guests</th>
+              <th>Status</th>
+              <th>Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Annual Board Meeting</strong></td>
+              <td>Dec 15, 2025</td>
+              <td>Conference Center</td>
+              <td>John Smith</td>
+              <td>120</td>
+              <td><span class="badge badge-pending">Pending Approval</span></td>
+              <td>₱25,000.00</td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-warning btn-sm">Edit</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Product Launch Event</strong></td>
+              <td>Dec 20, 2025</td>
+              <td>Grand Ballroom</td>
+              <td>Maria Garcia</td>
+              <td>450</td>
+              <td><span class="badge badge-confirmed">Confirmed</span></td>
+              <td>₱85,000.00</td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-success btn-sm">Pay Now</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Company Anniversary Gala</strong></td>
+              <td>Dec 28, 2025</td>
+              <td>Banquet Hall</td>
+              <td>Sarah Wilson</td>
+              <td>180</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+              <td>₱45,000.00</td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-danger btn-sm">Cancel</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Quarterly Sales Conference</strong></td>
+              <td>Nov 10, 2025</td>
+              <td>Conference Center</td>
+              <td>Alex Johnson</td>
+              <td>200</td>
+              <td><span class="badge badge-paid">Completed</span></td>
+              <td>₱32,000.00</td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-success btn-sm">Feedback</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Event Statistics -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">Event Statistics</h2>
+      <div class="grid grid-4">
+        <div class="card text-center">
+          <div style="font-size: 2.5rem; color: #667eea; margin-bottom: 0.5rem;">4</div>
+          <div style="font-weight: 600; color: #333;">Total Events</div>
+          <div style="color: #999; font-size: 0.9rem;">All time</div>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 2.5rem; color: #ff9800; margin-bottom: 0.5rem;">1</div>
+          <div style="font-weight: 600; color: #333;">Pending Approval</div>
+          <div style="color: #999; font-size: 0.9rem;">Awaiting admin review</div>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 2.5rem; color: #2196f3; margin-bottom: 0.5rem;">2</div>
+          <div style="font-weight: 600; color: #333;">Confirmed Events</div>
+          <div style="color: #999; font-size: 0.9rem;">Ready to proceed</div>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 2.5rem; color: #4caf50; margin-bottom: 0.5rem;">₱187,000</div>
+          <div style="font-weight: 600; color: #333;">Total Spent</div>
+          <div style="color: #999; font-size: 0.9rem;">All bookings</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer style="background: #f0f0f0; padding: 2rem; text-align: center; color: #666; margin-top: 3rem;">
+    <p>&copy; 2025 EventPro - Comprehensive Event Management System. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Calculate total amount
+    const baseRateInput = document.getElementById('base-rate');
+    const additionalServicesInput = document.getElementById('additional-services');
+    const totalAmountInput = document.getElementById('total-amount');
+
+    function calculateTotal() {
+      const baseRate = parseFloat(baseRateInput.value) || 0;
+      const additionalServices = parseFloat(additionalServicesInput.value) || 0;
+      const total = baseRate + additionalServices;
+      totalAmountInput.value = total.toFixed(2);
+    }
+
+    baseRateInput.addEventListener('change', calculateTotal);
+    additionalServicesInput.addEventListener('change', calculateTotal);
+  </script>
+</body>
+</html>

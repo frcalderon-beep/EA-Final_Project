@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Event Management | Event Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">📅 EventPro</div>
+      <nav>
+        <ul>
+          <li><a href="client-portal.html">Dashboard</a></li>
+          <li><a href="admin-dashboard.html">Admin</a></li>
+          <li><a href="vendor-registration.html">Vendors</a></li>
+          <li><a href="guest-management.html">Guests</a></li>
+        </ul>
+      </nav>
+      <div class="user-info">
+        <span class="user-badge">👤 Admin Account</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h1 class="page-title">🛠️ Admin Dashboard</h1>
+    <p class="subtitle">Manage event requests, resources, and operations</p>
+
+    <!-- Dashboard Stats -->
+    <section>
+      <div class="grid grid-4">
+        <div class="card text-center">
+          <div style="font-size: 2.5rem; color: #667eea; margin-bottom: 0.5rem;">8</div>
+          <div style="font-weight: 600; color: #333;">Pending Requests</div>
+          <div style="color: #999; font-size: 0.9rem;">Awaiting approval</div>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 2.5rem; color: #4caf50; margin-bottom: 0.5rem;">24</div>
+          <div style="font-weight: 600; color: #333;">Confirmed Events</div>
+          <div style="color: #999; font-size: 0.9rem;">This month</div>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 2.5rem; color: #2196f3; margin-bottom: 0.5rem;">15</div>
+          <div style="font-weight: 600; color: #333;">Available Venues</div>
+          <div style="color: #999; font-size: 0.9rem;">Ready to book</div>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 2.5rem; color: #ff9800; margin-bottom: 0.5rem;">₱2.5M</div>
+          <div style="font-weight: 600; color: #333;">Revenue (YTD)</div>
+          <div style="color: #999; font-size: 0.9rem;">Year to date</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calendar View -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">📆 Venue & Staff Availability Calendar</h2>
+      <div class="calendar">
+        <div class="calendar-header">
+          <h3>December 2025</h3>
+          <div class="calendar-nav">
+            <button class="btn btn-secondary btn-sm">&lt; Previous</button>
+            <button class="btn btn-secondary btn-sm">Today</button>
+            <button class="btn btn-secondary btn-sm">Next &gt;</button>
+          </div>
+        </div>
+
+        <div class="weekdays">
+          <div class="weekday-header">Sunday</div>
+          <div class="weekday-header">Monday</div>
+          <div class="weekday-header">Tuesday</div>
+          <div class="weekday-header">Wednesday</div>
+          <div class="weekday-header">Thursday</div>
+          <div class="weekday-header">Friday</div>
+          <div class="weekday-header">Saturday</div>
+        </div>
+
+        <div class="calendar-days">
+          <div class="calendar-day other-month">26</div>
+          <div class="calendar-day other-month">27</div>
+          <div class="calendar-day other-month">28</div>
+          <div class="calendar-day other-month">29</div>
+          <div class="calendar-day other-month">30</div>
+          <div class="calendar-day other-month">1</div>
+          <div class="calendar-day">
+            2
+            <div class="event-dot"></div>
+          </div>
+          <div class="calendar-day">3</div>
+          <div class="calendar-day booked">
+            4
+            <div class="event-dot"></div>
+          </div>
+          <div class="calendar-day">5</div>
+          <div class="calendar-day unavailable">6</div>
+          <div class="calendar-day">
+            7
+            <div class="event-dot"></div>
+          </div>
+          <div class="calendar-day">8</div>
+          <div class="calendar-day">9</div>
+          <div class="calendar-day booked">
+            10
+            <div class="event-dot"></div>
+          </div>
+          <div class="calendar-day">11</div>
+          <div class="calendar-day">12</div>
+          <div class="calendar-day">
+            13
+            <div class="event-dot"></div>
+          </div>
+          <div class="calendar-day unavailable">14</div>
+          <div class="calendar-day booked">
+            15
+            <div class="event-dot"></div>
+          </div>
+          <div class="calendar-day">16</div>
+          <div class="calendar-day">17</div>
+          <div class="calendar-day">18</div>
+          <div class="calendar-day">
+            19
+            <div class="event-dot"></div>
+          </div>
+          <div class="calendar-day booked">
+            20
+            <div class="event-dot"></div>
+          </div>
+          <div class="calendar-day">21</div>
+          <div class="calendar-day today">
+            22
+            <div class="event-dot"></div>
+          </div>
+          <div class="calendar-day">23</div>
+          <div class="calendar-day">24</div>
+          <div class="calendar-day booked">
+            25
+            <div class="event-dot"></div>
+          </div>
+          <div class="calendar-day">26</div>
+          <div class="calendar-day">27</div>
+          <div class="calendar-day">28</div>
+          <div class="calendar-day booked">
+            29
+            <div class="event-dot"></div>
+          </div>
+          <div class="calendar-day">30</div>
+          <div class="calendar-day">31</div>
+          <div class="calendar-day other-month">1</div>
+        </div>
+
+        <div style="margin-top: 1.5rem; display: flex; gap: 2rem; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <div style="width: 20px; height: 20px; background: white; border: 2px solid #667eea; border-radius: 3px;"></div>
+            <span>Available</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <div style="width: 20px; height: 20px; background: #d4edda; border: 2px solid #4caf50; border-radius: 3px;"></div>
+            <span>Booked</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <div style="width: 20px; height: 20px; background: #667eea; border-radius: 3px;"></div>
+            <span>Today</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <div style="width: 20px; height: 20px; background: #f8d7da; border: 2px solid #f44336; border-radius: 3px;"></div>
+            <span>Unavailable</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pending Event Requests -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">⏳ Pending Event Requests</h2>
+
+      <div class="search-filter-section">
+        <div class="filter-group">
+          <select id="filter-venue">
+            <option value="">All Venues</option>
+            <option value="grand-ballroom">Grand Ballroom</option>
+            <option value="conference">Conference Center</option>
+            <option value="garden">Garden Terrace</option>
+            <option value="banquet">Banquet Hall</option>
+          </select>
+          <select id="filter-event-type">
+            <option value="">All Event Types</option>
+            <option value="corporate">Corporate</option>
+            <option value="wedding">Wedding</option>
+            <option value="conference">Conference</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Client Name</th>
+              <th>Event Name</th>
+              <th>Event Date</th>
+              <th>Venue</th>
+              <th>Expected Guests</th>
+              <th>Estimated Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ABC Corporation</strong></td>
+              <td>Annual Board Meeting</td>
+              <td>Dec 15, 2025</td>
+              <td>Conference Center</td>
+              <td>120</td>
+              <td>₱25,000.00</td>
+              <td><span class="badge badge-pending">Pending</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">Review</button>
+                <button class="btn btn-success btn-sm">Approve</button>
+                <button class="btn btn-danger btn-sm">Deny</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>TechStart Inc.</strong></td>
+              <td>Product Launch Event</td>
+              <td>Dec 20, 2025</td>
+              <td>Grand Ballroom</td>
+              <td>450</td>
+              <td>₱85,000.00</td>
+              <td><span class="badge badge-pending">Pending</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">Review</button>
+                <button class="btn btn-success btn-sm">Approve</button>
+                <button class="btn btn-danger btn-sm">Deny</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Paradise Events Co.</strong></td>
+              <td>Wedding Reception</td>
+              <td>Jan 10, 2026</td>
+              <td>Banquet Hall</td>
+              <td>280</td>
+              <td>₱65,000.00</td>
+              <td><span class="badge badge-pending">Pending</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">Review</button>
+                <button class="btn btn-success btn-sm">Approve</button>
+                <button class="btn btn-danger btn-sm">Deny</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Global Consulting Ltd.</strong></td>
+              <td>Quarterly Seminar</td>
+              <td>Dec 18, 2025</td>
+              <td>Conference Center</td>
+              <td>200</td>
+              <td>₱35,000.00</td>
+              <td><span class="badge badge-pending">Pending</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">Review</button>
+                <button class="btn btn-success btn-sm">Approve</button>
+                <button class="btn btn-danger btn-sm">Deny</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Approval Modal (Hidden by default) -->
+    <div class="modal" id="approval-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Approve Event Request</h2>
+          <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="assign-staff">Assign Staff Member *</label>
+            <select id="assign-staff">
+              <option value="">Select staff member...</option>
+              <option value="john-smith">John Smith (Event Coordinator)</option>
+              <option value="maria-garcia">Maria Garcia (Event Manager)</option>
+              <option value="alex-johnson">Alex Johnson (Assistant)</option>
+              <option value="sarah-wilson">Sarah Wilson (Venue Manager)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-resources">Confirm Resources Availability</label>
+            <div style="background: #f5f5f5; padding: 1rem; border-radius: 5px; margin-top: 0.5rem;">
+              <div style="margin-bottom: 0.5rem;">
+                <input type="checkbox" id="venue-available" checked>
+                <label for="venue-available" style="display: inline; margin: 0; font-weight: normal;">Venue confirmed available</label>
+              </div>
+              <div style="margin-bottom: 0.5rem;">
+                <input type="checkbox" id="staff-available" checked>
+                <label for="staff-available" style="display: inline; margin: 0; font-weight: normal;">Staff availability confirmed</label>
+              </div>
+              <div>
+                <input type="checkbox" id="equipment-available" checked>
+                <label for="equipment-available" style="display: inline; margin: 0; font-weight: normal;">Equipment available</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="approval-notes">Approval Notes</label>
+            <textarea id="approval-notes" placeholder="Add any special notes or conditions..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-success">Confirm Approval</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirmed Events -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">✅ Confirmed Events</h2>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Event Name</th>
+              <th>Client</th>
+              <th>Date</th>
+              <th>Venue</th>
+              <th>Assigned Staff</th>
+              <th>Amount</th>
+              <th>Payment Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Product Launch Event</strong></td>
+              <td>TechStart Inc.</td>
+              <td>Dec 20, 2025</td>
+              <td>Grand Ballroom</td>
+              <td>Maria Garcia</td>
+              <td>₱85,000.00</td>
+              <td><span class="badge badge-processing">Processing</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">Details</button>
+                <button class="btn btn-success btn-sm">Invoice</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Company Anniversary Gala</strong></td>
+              <td>ABC Corporation</td>
+              <td>Dec 28, 2025</td>
+              <td>Banquet Hall</td>
+              <td>Sarah Wilson</td>
+              <td>₱45,000.00</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">Details</button>
+                <button class="btn btn-success btn-sm">Invoice</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Invoice Generation Section -->
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #333;">💰 Invoice Management</h2>
+
+      <div class="search-filter-section">
+        <div class="filter-group">
+          <select id="invoice-status">
+            <option value="">All Invoices</option>
+            <option value="draft">Draft</option>
+            <option value="sent">Sent</option>
+            <option value="paid">Paid</option>
+            <option value="overdue">Overdue</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Invoice ID</th>
+              <th>Event Name</th>
+              <th>Client</th>
+              <th>Amount</th>
+              <th>Issue Date</th>
+              <th>Due Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>INV-2025-0087</strong></td>
+              <td>Product Launch Event</td>
+              <td>TechStart Inc.</td>
+              <td>₱85,000.00</td>
+              <td>Dec 01, 2025</td>
+              <td>Dec 15, 2025</td>
+              <td><span class="badge badge-processing">Processing</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-success btn-sm">Send</button>
+                <button class="btn btn-warning btn-sm">Edit</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>INV-2025-0086</strong></td>
+              <td>Company Anniversary Gala</td>
+              <td>ABC Corporation</td>
+              <td>₱45,000.00</td>
+              <td>Nov 25, 2025</td>
+              <td>Dec 10, 2025</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-success btn-sm">Download</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>INV-2025-0085</strong></td>
+              <td>Quarterly Sales Conference</td>
+              <td>Global Consulting</td>
+              <td>₱32,000.00</td>
+              <td>Nov 10, 2025</td>
+              <td>Nov 24, 2025</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+              <td>
+                <button class="btn btn-info btn-sm">View</button>
+                <button class="btn btn-success btn-sm">Download</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer style="background: #f0f0f0; padding: 2rem; text-align: center; color: #666; margin-top: 3rem;">
+    <p>&copy; 2025 EventPro - Comprehensive Event Management System. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function closeModal() {
+      document.getElementById('approval-modal').classList.remove('active');
+    }
+
+    // Open approval modal when Approve button is clicked
+    document.addEventListener('DOMContentLoaded', function() {
+      const approveButtons = document.querySelectorAll('.btn-success');
+      approveButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          if (this.textContent.includes('Approve')) {
+            document.getElementById('approval-modal').classList.add('active');
+            e.stopPropagation();
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
